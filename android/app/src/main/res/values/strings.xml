@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">College Platform</string>
+    <string name="home">На главную</string>
+    <string name="exit_hint">Нажмите «Назад» ещё раз, чтобы выйти</string>
+    <string name="perm_denied">Разрешение отклонено. Функция недоступна.</string>
+    <string name="blocked_url">Адрес заблокирован: сервис не входит в список доверенных</string>
+    <string name="no_browser">Не найдено приложение для открытия ссылки</string>
+    <string name="download_started">Загрузка: %1$s</string>
+    <string name="file_too_big">Файл слишком большой (максимум 20 МБ)</string>
+</resources>

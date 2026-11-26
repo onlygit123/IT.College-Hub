@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#050510;color:#F4F5F7;font-family:sans-serif;padding:24px;box-sizing:border-box}
+.c{max-width:420px;text-align:center;background:#1B1B25;border:1px solid rgba(255,255,255,.1);border-radius:30px;padding:36px 28px}
+.i{width:64px;height:64px;border-radius:18px;background:#1F2A55;color:#5682FB;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
+h1{font-size:1.4rem;margin:0 0 10px}p{color:rgba(244,245,247,.7);margin:0 0 24px;line-height:1.45}
+a{display:inline-block;min-height:48px;line-height:48px;padding:0 32px;border-radius:16px;background:#5682FB;color:#fff;font-weight:600;text-decoration:none}
+</style></head><body><div class="c"><div class="i">!</div><h1 id="t">Нет соединения</h1><p id="m">Проверьте подключение к Wi-Fi.</p><a href="cp://retry">Повторить</a></div>
+<script>
+var R={network:["Нет соединения","Не удалось загрузить страницу. Проверьте подключение к Wi-Fi и повторите."],
+timeout:["Долгая загрузка","Сервер не отвечает. Повторите попытку позже."],
+http:["Сервис недоступен","Сервер вернул ошибку. Повторите попытку или вернитесь позже."],
+ssl:["Небезопасное соединение","Сертификат сервера не прошёл проверку, загрузка остановлена. Обратитесь в поддержку."]};
+var m=/reason=(\w+)/.exec(location.search),r=R[m&&m[1]]||R.network;
+document.getElementById("t").textContent=r[0];document.getElementById("m").textContent=r[1];
+</script></body></html>

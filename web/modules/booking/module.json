@@ -1,0 +1,15 @@
+{
+  "id": "booking",
+  "name": "Бронь Кабинки",
+  "description": "Поиск и бронирование свободных аудиторий",
+  "route_path": "/modules/booking/",
+  "display_order": 2,
+  "allowed_roles": [
+    "student",
+    "teacher"
+  ],
+  "min_hub_version": "1.0.0",
+  "module_version": "1.0.0",
+  "native_features": [],
+  "works_in_android8_webview": false
+}

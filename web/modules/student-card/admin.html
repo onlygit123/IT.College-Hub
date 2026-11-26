@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a14">
+  <title>Админ — Электронный студенческий</title>
+  <link rel="stylesheet" href="../_shared/cp-base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="admin">
+  <div class="container">
+    <header>
+      <div class="head-left">
+        <a class="cp-back" href="/#/services" aria-label="На главную" title="На главную"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+        <div class="logo">IT.МОСКВА · Админ</div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Моя карточка</a>
+        <a href="checker.html">Проверка</a>
+        <a href="admin.html" class="active">Админ</a>
+      </nav>
+    </header>
+
+    <div id="denied" class="card narrow" hidden>
+      <h2>Нет доступа</h2>
+      <p class="muted-p">Раздел доступен администраторам платформы.</p>
+    </div>
+
+    <div id="adminContent">
+      <div class="card">
+        <h2>Студенты</h2>
+        <p class="muted-p">Выберите студента в таблице, затем измените профиль или начислите Шабурята.</p>
+        <div class="table-wrap">
+          <table class="admin-table" id="profilesTable">
+            <thead><tr><th>ФИО</th><th>Группа</th><th>Статус</th><th>Баланс</th><th></th></tr></thead>
+            <tbody><tr><td colspan="5" class="muted-p">Загрузка…</td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="sub-block">
+          <h3>Профиль: <span id="selName" class="accent-txt">не выбран</span></h3>
+          <div class="input-group"><label for="editName">ФИО</label><input type="text" id="editName" maxlength="120"></div>
+          <div class="input-group"><label for="editGroup">Группа</label><input type="text" id="editGroup" maxlength="40"></div>
+          <div class="input-group">
+            <label for="editStatus">Статус</label>
+            <select id="editStatus">
+              <option value="active">Активен</option>
+              <option value="suspended">Приостановлен</option>
+              <option value="graduated">Выпускник</option>
+            </select>
+          </div>
+          <button class="btn" id="saveProfileBtn" type="button">Сохранить профиль</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Начисление Шабурят</h2>
+        <p class="muted-p">Текущий баланс: <strong id="adminBalance">—</strong> Ш. Положительное число — начисление, отрицательное — списание.</p>
+        <div class="input-group"><label for="awardAmount">Количество баллов</label><input type="number" id="awardAmount" placeholder="например 10 или -5" value="10"></div>
+        <div class="input-group"><label for="awardReason">Причина / комментарий</label><input type="text" id="awardReason" maxlength="200" placeholder="Например: посещение тренировки ИТ.Спорт"></div>
+        <button class="btn success" id="awardBtn" type="button">Начислить / списать</button>
+        <div class="rules-box">
+          <strong>Справка по правилам:</strong><br>
+          • Обычный потолок — 60 Шабурят в неделю<br>
+          • За одно действие нельзя получить баллы повторно<br>
+          • В «Кампус Фуд» — не более 30% стоимости заказа<br>
+          • Списание сверх баланса невозможно
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-note">Изменения сохраняются на сервере и видны студенту сразу после обновления экрана.</p>
+  </div>
+
+  <script src="/config.js"></script>
+  <script src="../_shared/cp-client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

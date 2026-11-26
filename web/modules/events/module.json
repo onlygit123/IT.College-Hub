@@ -1,0 +1,15 @@
+{
+  "id": "events",
+  "name": "Хакатон Хаб",
+  "description": "Мероприятия, хакатоны и регистрации",
+  "route_path": "/modules/events/",
+  "display_order": 4,
+  "allowed_roles": [
+    "student",
+    "teacher"
+  ],
+  "min_hub_version": "1.0.0",
+  "module_version": "1.0.0",
+  "native_features": [],
+  "works_in_android8_webview": false
+}

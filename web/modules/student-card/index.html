@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a14">
+  <title>Электронный студенческий — College Platform</title>
+  <link rel="stylesheet" href="../_shared/cp-base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="card">
+  <div class="container">
+    <header>
+      <div class="head-left">
+        <a class="cp-back" href="/#/services" aria-label="На главную" title="На главную"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+        <div class="logo">Электронный студенческий</div>
+      </div>
+      <nav class="nav">
+        <a href="index.html" class="active">Моя карточка</a>
+        <a href="checker.html">Проверка</a>
+        <a href="admin.html" id="navAdmin" hidden>Админ</a>
+      </nav>
+    </header>
+
+    <div class="card profile-card">
+      <div class="avatar" id="avatar">…</div>
+      <div class="profile-info">
+        <h1 id="studentName">Загрузка…</h1>
+        <p class="meta" id="group"></p>
+        <p class="meta" id="specialty"></p>
+        <p class="meta" id="program"></p>
+        <span class="status-badge" id="statusBadge">Статус: —</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Пропуск в колледж</h2>
+        <p class="muted-p">Динамический QR-код. Обновляется каждые 60 секунд.</p>
+        <div class="qr-section">
+          <p class="qr-error" id="qrError" hidden></p>
+          <div id="qrWrap">
+            <div class="qr-container"><div id="qrcode"></div></div>
+            <div class="timer" id="timer"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card wallet-card">
+        <h2>Кошелёк · Шабурята</h2>
+        <p class="muted-p">Единый бонусный баланс колледжа. Можно тратить в «Кампус Фуд» (до 30% заказа).</p>
+        <div class="balance-block">
+          <div class="balance-value">
+            <span id="shaburyataBalance">0</span>
+            <small>Шабурят</small>
+          </div>
+          <div class="balance-hint">Начисляются за полезную активность в сервисах колледжа</div>
+        </div>
+        <h3 class="sub-h">История операций</h3>
+        <div class="wallet-history" id="walletHistory">
+          <p class="empty-history">Пока нет операций</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-note">Шабурята — внутренние бонусы. Перевод между студентами и обмен на наличные не предусмотрены.</p>
+  </div>
+
+  <script src="/config.js"></script>
+  <script src="../_shared/cp-client.js"></script>
+  <script src="../_shared/cp-qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

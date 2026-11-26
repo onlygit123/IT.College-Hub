@@ -1,0 +1,11 @@
+<resources>
+    <!-- Тёмная тема по умолчанию; системный фон = #050510, поэтому заставка не «мигает» белым -->
+    <style name="Theme.CollegePlatform" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:textColorPrimary">@color/fg</item>
+    </style>
+</resources>

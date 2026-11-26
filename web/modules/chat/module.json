@@ -1,0 +1,15 @@
+{
+  "id": "chat",
+  "name": "Студ Чат",
+  "description": "Общение и важные объявления группы",
+  "route_path": "/modules/chat/",
+  "display_order": 6,
+  "allowed_roles": [
+    "student",
+    "teacher"
+  ],
+  "min_hub_version": "1.0.0",
+  "module_version": "1.0.0",
+  "native_features": [],
+  "works_in_android8_webview": false
+}

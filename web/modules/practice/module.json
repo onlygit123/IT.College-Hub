@@ -1,0 +1,15 @@
+{
+  "id": "practice",
+  "name": "Практика Контроль",
+  "description": "Отметки практики и фотоотчёты",
+  "route_path": "/modules/practice/",
+  "display_order": 9,
+  "allowed_roles": [
+    "student",
+    "teacher"
+  ],
+  "min_hub_version": "1.0.0",
+  "module_version": "1.0.0",
+  "native_features": [],
+  "works_in_android8_webview": false
+}

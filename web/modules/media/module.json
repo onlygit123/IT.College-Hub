@@ -1,0 +1,17 @@
+{
+  "id": "media",
+  "name": "Медиа центр",
+  "description": "Услуги медиацентра, каталог материалов, чат и Шабурята",
+  "route_path": "/modules/media/",
+  "display_order": 8,
+  "allowed_roles": [
+    "student",
+    "teacher"
+  ],
+  "min_hub_version": "1.0.0",
+  "module_version": "1.1.0",
+  "native_features": [
+    "file_upload"
+  ],
+  "works_in_android8_webview": false
+}

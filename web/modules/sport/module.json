@@ -1,0 +1,15 @@
+{
+  "id": "sport",
+  "name": "ИТ.Спорт",
+  "description": "Спортивные секции и посещения",
+  "route_path": "/modules/sport/",
+  "display_order": 7,
+  "allowed_roles": [
+    "student",
+    "teacher"
+  ],
+  "min_hub_version": "1.0.0",
+  "module_version": "1.0.0",
+  "native_features": [],
+  "works_in_android8_webview": false
+}

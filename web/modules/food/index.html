@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b0d12">
+<title>Кампус Фуд — College Platform</title>
+<link rel="stylesheet" href="../_shared/cp-base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="cp-back" href="/#/services" aria-label="В хаб" title="В хаб"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <a class="brand" href="#" data-page="menu">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span>Кампус Фуд</span>
+        <small>IT.MOSCOW · СТОЛОВАЯ</small>
+      </div>
+    </a>
+
+    <div class="topbar-actions">
+      <button class="wallet-pill" id="open-shab-info" type="button" title="Баланс и правила Шабурят">
+        <svg class="icon-star" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        <span class="num" id="header-shab-count">0</span>
+      </button>
+
+      <button class="cart-btn" data-page="cart" type="button" aria-label="Открыть корзину">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+        </svg>
+        <span class="num" id="head-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- КАТАЛОГ -->
+  <section class="page active" id="page-menu">
+    <div class="hero-card">
+      <div class="hero-content">
+        <div class="hero-meta">
+          <span class="badge-blue">ПИТАНИЕ В КАМПУСЕ</span>
+          <span class="status-pill"><i class="dot"></i>Открыто до 18:00</span>
+        </div>
+        <h1>Предзаказ к перемене без очереди</h1>
+        <p>Оформите заказ заранее и заберите в столовой или закажите доставку в аудиторию.</p>
+      </div>
+      <div class="hero-wallet" id="hero-wallet-card" role="button" tabindex="0">
+        <div class="hw-top">
+          <span>КОШЕЛЁК «ШАБУРЯТА»</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+          </svg>
+        </div>
+        <div class="hw-balance"><strong class="num" id="home-shab-balance">0</strong> <span>баллов</span></div>
+        <div class="hw-foot">Оплата до 30% от суммы чека</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="search" id="search-input" placeholder="Поиск по меню..." autocomplete="off">
+      </div>
+      <div class="category-list" id="categories">
+        <button class="chip selected" data-category="Все" type="button">Все позиции</button>
+        <button class="chip" data-category="Выпечка" type="button">Выпечка</button>
+        <button class="chip" data-category="Горячее" type="button">Горячее</button>
+        <button class="chip" data-category="Напитки" type="button">Напитки</button>
+      </div>
+    </div>
+
+    <div class="section-bar">
+      <h2>Меню на сегодня</h2>
+      <span class="muted-count" id="items-found"></span>
+    </div>
+
+    <div class="product-grid" id="products"><div class="empty-state grid-all"><p>Загрузка меню…</p></div></div>
+  </section>
+
+  <!-- КОРЗИНА -->
+  <section class="page" id="page-cart">
+    <div class="page-header">
+      <span class="eyebrow">ОФОРМЛЕНИЕ</span>
+      <h1>Корзина</h1>
+      <p>Проверьте состав заказа перед выбором способа получения.</p>
+    </div>
+    <div id="cart-content"></div>
+  </section>
+
+  <!-- ДОСТАВКА -->
+  <section class="page" id="page-checkout">
+    <div class="page-header">
+      <span class="eyebrow">ШАГ 1 ИЗ 2</span>
+      <h1>Параметры получения</h1>
+      <p>Укажите корпус, аудиторию и удобное время к перемене.</p>
+    </div>
+
+    <div class="card-panel">
+      <div class="field-group">
+        <label for="building">Учебный корпус</label>
+        <div class="select-wrap">
+          <select id="building">
+            <option>Главный корпус</option>
+            <option>Лабораторный корпус №2</option>
+            <option>Корпус ССУЗ-партнёра</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="room">Аудитория или точка выдачи</label>
+        <input id="room" placeholder="Например: ауд. 304-А или Самовывоз" maxlength="24">
+      </div>
+
+      <div class="field-group">
+        <label for="delivery">Время готовности</label>
+        <div class="select-wrap">
+          <select id="delivery">
+            <option>К 10:15 — после 1 пары</option>
+            <option>К 12:00 — большая перемена</option>
+            <option>К 13:45 — после 3 пары</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+        </svg>
+        <span>На следующем шаге вы сможете списать <strong>Шабурята</strong> (до 30% стоимости заказа).</span>
+      </div>
+
+      <div class="actions-stack">
+        <button class="btn-primary full" id="to-payment" type="button">Перейти к оплате</button>
+        <button class="btn-ghost full" data-page="cart" type="button">Вернуться в корзину</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОПЛАТА -->
+  <section class="page" id="page-payment">
+    <div class="page-header">
+      <span class="eyebrow">ШАГ 2 ИЗ 2</span>
+      <h1>Оплата заказа</h1>
+      <p>Единый студенческий кошелёк и банковская карта.</p>
+    </div>
+
+    <div class="card-panel wallet-toggle-card">
+      <div class="wt-header">
+        <div>
+          <div class="wt-title">
+            <span>Списать Шабурята</span>
+            <span class="tag-discount">до 30%</span>
+          </div>
+          <p class="wt-sub">Доступный баланс: <strong class="num" id="shab-balance">0</strong> баллов</p>
+        </div>
+        <label class="switch" aria-label="Использовать Шабурята">
+          <input type="checkbox" id="use-shab-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="wt-calc" id="shab-calc-note">
+        Будет списано <strong class="num" id="max-shab-pay">0</strong> баллов (−<span class="num" id="shab-discount-rub">0</span> ₽)
+      </div>
+    </div>
+
+    <div class="card-panel">
+      <div class="receipt">
+        <div class="receipt-row">
+          <span>Стоимость блюд</span>
+          <span class="num" id="payment-subtotal">0 ₽</span>
+        </div>
+        <div class="receipt-row discount" id="receipt-discount-row">
+          <span>Оплата Шабурятами (30%)</span>
+          <span class="num" id="receipt-discount">−0 ₽</span>
+        </div>
+        <div class="receipt-divider"></div>
+        <div class="receipt-row total">
+          <span>К оплате картой</span>
+          <strong class="num" id="payment-total">0 ₽</strong>
+        </div>
+      </div>
+
+      <div class="actions-stack">
+        <button class="btn-primary full" id="pay-confirm" type="button">Оплатить <span class="num" id="btn-pay-amount">0 ₽</span></button>
+        <button class="btn-ghost full" data-page="checkout" type="button">Изменить адрес доставки</button>
+      </div>
+      <p class="legal-note" id="legal-note">При отмене заказа списанные Шабурята автоматически возвращаются на баланс.</p>
+    </div>
+  </section>
+
+  <!-- СТАТУС ЗАКАЗА -->
+  <section class="page" id="page-status">
+    <div id="status-empty" class="empty-state" hidden>
+      <div class="empty-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <h3>Заказов пока нет</h3>
+      <p>Оформите первый заказ — здесь появится его статус.</p>
+      <button class="btn-primary" data-page="menu" type="button">Перейти в каталог</button>
+    </div>
+    <div id="status-body">
+    <div class="status-hero">
+      <div class="check-circle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <span class="eyebrow">ЗАКАЗ №<b class="num" id="order-number">—</b></span>
+      <h1 id="order-title">Заказ передан на кухню</h1>
+      <p id="order-description">Ожидайте подтверждения приготовления.</p>
+    </div>
+
+    <div class="card-panel">
+      <ul class="timeline" id="timeline">
+        <li class="step done">
+          <div class="step-marker"></div>
+          <div class="step-body">
+            <b>Заказ принят</b>
+            <small>Оплата подтверждена, чек сформирован</small>
+          </div>
+        </li>
+        <li class="step active">
+          <div class="step-marker"></div>
+          <div class="step-body">
+            <b>Готовится на кухне</b>
+            <small>Сотрудник кафе собирает ваш заказ</small>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-marker"></div>
+          <div class="step-body">
+            <b>Передан в доставку</b>
+            <small>Курьер направляется в указанную аудиторию</small>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-marker"></div>
+          <div class="step-body">
+            <b>Доставлен</b>
+            <small>Приятного аппетита!</small>
+          </div>
+        </li>
+      </ul>
+
+      <button class="btn-primary full" id="new-order" type="button">Вернуться в меню</button>
+    </div>
+    </div>
+  </section>
+</main>
+
+<!-- Плавающая сводка корзины на главном экране -->
+<div class="floating-cart" id="floating-cart" data-page="cart">
+  <div class="fc-left">
+    <span class="fc-badge num" id="fc-count">0</span>
+    <span>Ваш заказ</span>
+  </div>
+  <div class="fc-right">
+    <strong class="num" id="fc-total">0 ₽</strong>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Нижняя навигация -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="menu" type="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>
+    </svg>
+    <span>Меню</span>
+  </button>
+  <button class="nav-item" data-page="cart" type="button">
+    <div class="nav-icon-wrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+      </svg>
+      <i id="nav-dot"></i>
+    </div>
+    <span>Корзина</span>
+  </button>
+  <button class="nav-item" data-page="status" type="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+    </svg>
+    <span>Статус</span>
+  </button>
+</nav>
+
+<!-- Модальное окно правил Шабурят -->
+<div class="modal-backdrop" id="shab-modal" aria-hidden="true">
+  <div class="modal-sheet" role="dialog" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow">ПРОГРАММА ЛОЯЛЬНОСТИ</span>
+        <h3 id="modal-title">Как работают Шабурята</h3>
+      </div>
+      <button class="modal-close" id="close-shab-modal" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <p class="modal-desc">Единые бонусные баллы колледжа. Начисляются за подтверждённую активность в сервисах платформы (до 60 баллов в неделю).</p>
+    <p class="modal-week" id="modal-week" hidden></p>
+    <div class="rules-list">
+      <div class="rule-row"><span>Задачник</span><b>+2 балла (до 10/нед.)</b></div>
+      <div class="rule-row"><span>Бронь Кабинки (отмена за 2 ч)</span><b>+2 балла (до 4/нед.)</b></div>
+      <div class="rule-row"><span>Хакатон Хаб</span><b>+10 баллов (до 20/нед.)</b></div>
+      <div class="rule-row"><span>ИТ.Спорт (тренировка)</span><b>+8 баллов (до 24/нед.)</b></div>
+      <div class="rule-row"><span>Медиацентр (отзыв)</span><b>+3 балла (до 6/нед.)</b></div>
+    </div>
+    <div class="info-banner info-banner-modal">
+      <span>В «Кампус Фуд» баллами можно оплатить <strong>до 30%</strong> суммы заказа.</span>
+    </div>
+  </div>
+</div>
+
+<script src="/config.js"></script>
+<script src="../_shared/cp-client.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

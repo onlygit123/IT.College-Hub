@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a14">
+  <title>Проверка QR — Электронный студенческий</title>
+  <link rel="stylesheet" href="../_shared/cp-base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="checker">
+  <div class="container">
+    <header>
+      <div class="head-left">
+        <a class="cp-back" href="/#/services" aria-label="На главную" title="На главную"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+        <div class="logo">IT.МОСКВА · Проверка</div>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Моя карточка</a>
+        <a href="checker.html" class="active">Проверка</a>
+        <a href="admin.html" id="navAdmin" hidden>Админ</a>
+      </nav>
+    </header>
+
+    <div class="card narrow">
+      <h2>Проверка статуса студента</h2>
+      <p class="muted-p">Вставьте токен из QR-кода. Проверка выполняется на сервере: подпись, срок действия и статус.</p>
+      <div class="input-group">
+        <label for="tokenInput">Токен из QR</label>
+        <input type="text" id="tokenInput" placeholder="Вставьте содержимое QR…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <button class="btn" id="verifyBtn" type="button">Проверить</button>
+      <div id="result"></div>
+    </div>
+
+    <p class="footer-note">Проверка доступна преподавателям и сотрудникам</p>
+  </div>
+
+  <script src="/config.js"></script>
+  <script src="../_shared/cp-client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

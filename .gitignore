@@ -1,0 +1,8 @@
+.env
+*.jks
+*.keystore
+local.properties
+build/
+.gradle/
+.idea/
+node_modules/
