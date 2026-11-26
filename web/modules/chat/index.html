@@ -1,9 +1,55 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Студ Чат — College Platform</title>
-<link rel="stylesheet" href="../_shared/module.css"></head>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Студ Чат — College Platform</title>
+  <link rel="stylesheet" href="../_shared/module.css">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: #0e1015; /* Точный цвет фона картинки */
+      overflow: hidden;
+    }
+
+    .bar {
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .screen-container {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      background-color: #0e1015;
+    }
+
+    .screen-container img {
+      width: 100%;
+      max-width: 768px; /* На планшетах и телефонах займет 100% ширины */
+      height: 100%;
+      object-fit: fill; /* Растягивает картинку ровно от шапки до самого низа экрана */
+      display: block;
+    }
+  </style>
+</head>
 <body>
-<div class="bar"><a href="/#/services">← Хаб</a><b>Студ Чат</b></div>
-<div class="wrap"><div class="eyebrow">Модуль · chat</div><h1>Студ Чат</h1><p>Общение и важные объявления группы</p>
-<div class="card"><p>Это тестовая заглушка модуля. Команда сервиса заменяет содержимое папки <code>web/modules/chat/</code> своим веб-приложением.</p>
-<p>Пользователь: <b id="who"></b></p><p>Контракт подключения: <code>module.json</code>, раздел 7 ТЗ.</p></div></div>
-<script src="../_shared/module.js"></script></body></html>
+  <div class="bar">
+    <a href="/#/services">← Хаб</a>
+    <b>Студ Чат</b>
+  </div>
+
+  <div class="screen-container">
+    <img src="./zoglushka.png" alt="Студ Чат">
+  </div>
+
+  <script src="../_shared/module.js"></script>
+</body>
+</html>
